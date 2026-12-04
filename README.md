@@ -2,6 +2,8 @@
 
 A game-style 3D map of a Zapier account. Every Zap is a little robot, every folder is a district with its own workshop and robot design, and the robots work, idle or catch fire depending on how their Zap is doing.
 
+**Live demo:** https://pedrocecc10.github.io/zap-village/
+
 ![Overview of the village](docs/overview.png)
 
 Click a robot to see its pipeline, last runs and error messages. Click a workshop to see the whole folder.
