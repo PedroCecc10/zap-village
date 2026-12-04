@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zap Village</title>
+<meta name="description" content="A live, game-style map of every Zapier automation: one robot per Zap, one district per folder.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='12' y='20' width='40' height='32' rx='8' fill='%234f8cff'/%3E%3Ccircle cx='24' cy='36' r='5' fill='%23fff'/%3E%3Ccircle cx='40' cy='36' r='5' fill='%23fff'/%3E%3Crect x='30' y='8' width='4' height='12' fill='%23ffb703'/%3E%3Ccircle cx='32' cy='8' r='4' fill='%23ffb703'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/game.css">
+</head>
+<body>
+<canvas id="world" aria-label="Zap Village map"></canvas>
+
+<header id="hud">
+  <div class="hud-group hud-left">
+    <div class="brand" title="Zap Village"><span class="brand-icon">🤖</span><span class="brand-name">Zap Village</span></div>
+    <div class="stat" id="stat-zaps" title="Zaps switched on / total Zaps"><b>–</b><span>on</span></div>
+    <div class="stat" id="stat-runs" title="Runs in the last 24 hours"><b>–</b><span>runs · 24h</span></div>
+    <div class="stat stat-err" id="stat-errors" title="Robots whose last run failed"><b>–</b><span>failing</span></div>
+    <div class="stat" id="stat-fresh" title="Age of the data on screen"><b>–</b><span>updated</span></div>
+  </div>
+  <div class="hud-group hud-right">
+    <input id="search" type="search" placeholder="Find a robot…  ( / )" autocomplete="off" spellcheck="false">
+    <button id="btn-problems" class="toggle" aria-pressed="false" title="Show only robots with problems">⚠️ Problems</button>
+    <button id="btn-legend" class="toggle" aria-pressed="false" title="Folder legend (L)">🗺️ Legend</button>
+    <button id="btn-sound" class="toggle" aria-pressed="false" title="Sound effects (M)">🔇</button>
+    <button id="btn-fit" title="Fit the whole village on screen (F)">⤢</button>
+  </div>
+</header>
+
+<div id="labels" aria-hidden="true"></div>
+<div id="tooltip" hidden></div>
+<aside id="panel" hidden aria-live="polite"></aside>
+<aside id="legend" hidden></aside>
+<div id="toasts" aria-live="polite"></div>
+<div id="loading"><div class="spinner"></div><div id="loading-text">Waking up the robots…</div></div>
+<div id="help" hidden>Drag to pan · scroll to zoom · click a robot or a workshop</div>
+
+<script>
+  // 3D engine (WebGL) with the 2D canvas engine as a fallback for browsers without WebGL.
+  (function () {
+    var ok = false;
+    try { var c = document.createElement('canvas'); ok = !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) {}
+    var s = document.createElement('script');
+    if (ok && !/(^|[?&])renderer=2d/.test(location.search)) { s.type = 'module'; s.src = 'js/game.js'; } else { s.src = 'js/game2d.js'; }
+    document.body.appendChild(s);
+  })();
+</script>
+</body>
+</html>
